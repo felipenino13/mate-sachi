@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sachi Multiplication Practice</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+
+    <section id="home" class="home-screen active">
+      <div class="home-card">
+        <h1>Sachi, you are the best!</h1>
+
+        <div class="cat-gif">
+          <div class="sparkle">✦ ✨ ✦</div>
+          <div class="dancing-cat">ฅ^•ﻌ•^ฅ</div>
+          <div class="music-line">
+            <span>♪</span><span>♫</span><span>✦</span><span>♫</span><span>♪</span>
+          </div>
+        </div>
+
+        <button class="start-btn" onclick="enterApp()">Let's practice</button>
+      </div>
+    </section>
+
+    <section id="mainApp" class="main-app">
+      <header class="topbar">
+        <div class="nav">
+          <button class="tab active" onclick="showTab('practice3')">🏠 Practice</button>
+          <button class="tab" onclick="showTab('tables')">🔢 Times Tables</button>
+          <button class="tab" onclick="showTab('tablesPractice')">🏆 Practice Tables</button>
+          <button class="tab" onclick="showTab('divisionPractice')">➗ Division</button>
+        </div>
+
+        <div class="score-board">
+          <div>⭐ <strong id="scoreTotal">0</strong><span> Score</span></div>
+          <div>✅ <strong id="scoreCorrect">0</strong><span> Correct</span></div>
+          <div>❌ <strong id="scoreWrong">0</strong><span> Incorrect</span></div>
+        </div>
+      </header>
+
+      <section id="practice3" class="panel active">
+        <div class="practice-layout">
+          <div class="left-column">
+            <div class="card practice-card">
+              <div class="purple-title">🐱 3-Digit × 1-Digit</div>
+
+              <div class="vertical-problem">
+                <div class="carry-input-row">
+                  <input id="carryHundreds" class="carry-input" type="text" inputmode="numeric" pattern="[0-9]*" aria-label="Hundreds carry" />
+                  <input id="carryTens" class="carry-input" type="text" inputmode="numeric" pattern="[0-9]*" aria-label="Tens carry" />
+                  <input id="carryOnes" class="carry-input ghost" type="text" inputmode="numeric" pattern="[0-9]*" aria-label="Ones carry" disabled />
+                </div>
+
+                <div id="topNumber3" class="top-number">257</div>
+                <div class="multiply-row">
+                  <span>×</span>
+                  <span id="bottomNumber3">4</span>
+                </div>
+                <div class="big-line"></div>
+              </div>
+
+              <div class="answer-box-row" aria-label="Type the answer, one digit per box">
+                <input id="answerDigit1" class="answer-digit" type="text" inputmode="numeric" pattern="[0-9]*" />
+                <input id="answerDigit2" class="answer-digit" type="text" inputmode="numeric" pattern="[0-9]*" />
+                <input id="answerDigit3" class="answer-digit" type="text" inputmode="numeric" pattern="[0-9]*" />
+                <input id="answerDigit4" class="answer-digit" type="text" inputmode="numeric" pattern="[0-9]*" />
+              </div>
+              <div class="answer-hint">Type one digit per box</div>
+
+              <div class="buttons">
+                <button class="main-btn" onclick="checkAnswer3()">☑ Check Answer</button>
+                <button class="main-btn secondary" onclick="newExercise3()">↻ New Problem</button>
+              </div>
+
+              <div class="tip">💡 Tip: Use the small boxes above the number for carries. 🐾</div>
+            </div>
+
+            <div class="card recent-card">
+              <h2>📋 Recent Problems</h2>
+              <div id="recentList"></div>
+            </div>
+          </div>
+
+          <div class="card check-card" id="checkCard3">
+            <h2 id="checkTitle3">✅ Check Verification</h2>
+            <p id="checkSubtitle3">Answer the question and press Check Answer.</p>
+
+            <div id="workCheck3" class="work-check hidden"></div>
+
+            <div class="feedback-box hidden" id="feedbackBox3">
+              <div id="feedback3"></div>
+            </div>
+
+            <div id="resultCat3" class="result-cat hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tablesPractice" class="panel">
+        <div class="card simple-practice">
+          <div class="purple-title">🏆 Times Tables Practice</div>
+
+          <div class="exercise" id="exerciseTable">0 × 0</div>
+
+          <input
+            id="answerTable"
+            type="number"
+            placeholder="Type the answer"
+            autocomplete="off"
+          />
+
+          <div class="buttons">
+            <button class="main-btn" onclick="checkAnswerTable()">☑ Check</button>
+            <button class="main-btn secondary" onclick="newExerciseTable()">↻ New</button>
+          </div>
+
+          <div class="feedback-box hidden" id="feedbackBoxTable">
+            <div id="feedbackTable"></div>
+          </div>
+
+          <div id="resultCatTable" class="result-cat hidden"></div>
+        </div>
+      </section>
+
+
+      <section id="divisionPractice" class="panel">
+        <div class="practice-layout">
+          <div class="left-column">
+            <div class="card practice-card">
+              <div class="purple-title">➗ Long Division</div>
+
+              <div class="long-division-area">
+                <div class="quotient-boxes">
+                  <input id="q1" class="division-input main-division-input" type="text" inputmode="numeric" pattern="[0-9]*" />
+                  <input id="q2" class="division-input main-division-input" type="text" inputmode="numeric" pattern="[0-9]*" />
+                  <input id="q3" class="division-input main-division-input" type="text" inputmode="numeric" pattern="[0-9]*" />
+                </div>
+
+                <div class="division-row">
+                  <div class="divisor-box" id="divisionDivisor">3</div>
+
+                  <div class="division-house">
+                    <div class="division-roof"></div>
+                    <div class="dividend-box" id="divisionDividend">582</div>
+                  </div>
+                </div>
+
+                <div class="work-box-grid">
+                  <input class="division-input work-active" type="text" inputmode="numeric" pattern="[0-9]*" />
+                  <input class="division-input work-active" type="text" inputmode="numeric" pattern="[0-9]*" />
+                  <input class="division-input work-muted" type="text" disabled />
+
+                  <input class="division-input work-muted" type="text" disabled />
+                  <input class="division-input work-active" type="text" inputmode="numeric" pattern="[0-9]*" />
+                  <input class="division-input work-active" type="text" inputmode="numeric" pattern="[0-9]*" />
+
+                  <input class="division-input work-muted" type="text" disabled />
+                  <input class="division-input work-muted" type="text" disabled />
+                  <input class="division-input work-active" type="text" inputmode="numeric" pattern="[0-9]*" />
+
+                  <input class="division-input work-muted" type="text" disabled />
+                  <input class="division-input work-muted" type="text" disabled />
+                  <input class="division-input work-active" type="text" inputmode="numeric" pattern="[0-9]*" />
+                </div>
+              </div>
+
+              <div class="division-question-line">
+                <span id="divisionEquation">582 ÷ 3</span>
+              </div>
+
+              <div class="buttons">
+                <button class="main-btn" onclick="checkDivision()">☑ Check Answer</button>
+                <button class="main-btn secondary" onclick="newDivision()">↻ New Problem</button>
+              </div>
+
+              <div class="tip">💡 Fill the answer boxes on top. Use the lower boxes for your work. 🐾</div>
+            </div>
+
+            <div class="card recent-card">
+              <h2>📋 Recent Divisions</h2>
+              <div id="divisionRecentList"></div>
+            </div>
+          </div>
+
+          <div class="card check-card" id="divisionCheckCard">
+            <h2 id="divisionCheckTitle">✅ Division Verification</h2>
+            <p id="divisionCheckSubtitle">Solve the division and press Check Answer.</p>
+
+            <div id="divisionWorkCheck" class="work-check hidden"></div>
+
+            <div class="feedback-box hidden" id="divisionFeedbackBox">
+              <div id="divisionFeedback"></div>
+            </div>
+
+            <div id="divisionResultCat" class="result-cat hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tables" class="panel">
+        <div class="card">
+          <div class="purple-title">🔢 Times Tables</div>
+          <p>From 1 to 12</p>
+          <div id="tablesGrid" class="tables-grid"></div>
+        </div>
+      </section>
+
+      <footer>✦ 🐾 Keep practicing, you're doing great! 🐾 ✦</footer>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
